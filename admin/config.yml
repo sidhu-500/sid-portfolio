@@ -1,0 +1,213 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Images upload to assets/projects/{slug}/ per project entry.
+media_folder: assets/projects/{{slug}}
+public_folder: /assets/projects/{{slug}}
+
+site_url: https://sidharth-kv.netlify.app
+display_url: https://sidharth-kv.netlify.app
+logo_url: https://sidharth-kv.netlify.app/assets/favicon.svg
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    create: true
+    slug: "{{slug}}"
+    extension: json
+    format: json
+    identifier_field: slug
+    summary: "{{title}}, {{year}}"
+    fields:
+      - label: Slug
+        name: slug
+        widget: string
+        hint: URL name only, lowercase, hyphens, no spaces (e.g. my-new-project). Must match the folder name under assets/projects/.
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers, and hyphens only']
+      - label: Title
+        name: title
+        widget: string
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Character, value: character }
+          - { label: Product, value: product }
+          - { label: Asset, value: asset }
+      - label: Year
+        name: year
+        widget: string
+      - label: Role
+        name: role
+        widget: string
+      - label: Duration
+        name: duration
+        widget: string
+      - label: Polycount
+        name: polycount
+        widget: string
+      - label: Tools
+        name: tools
+        widget: list
+        field: { label: Tool, name: tool, widget: string }
+      - label: Summary
+        name: summary
+        widget: text
+      - label: Problem
+        name: problem
+        widget: text
+      - label: Approach
+        name: approach
+        widget: text
+      - label: Outcome
+        name: outcome
+        widget: text
+      - label: Thumbnail
+        name: thumb
+        widget: image
+        hint: Grid card image. Upload to assets/projects/{slug}/ (rename to thumb.png if you like).
+      - label: Hero image
+        name: hero
+        widget: image
+      - label: Beauty render
+        name: beauty
+        widget: image
+      - label: Wireframe
+        name: wireframe
+        widget: image
+        required: false
+      - label: Gallery
+        name: gallery
+        widget: list
+        required: false
+        field: { label: Image, name: image, widget: image }
+      - label: Process steps
+        name: process
+        widget: list
+        fields:
+          - { label: Step label, name: step, widget: string, hint: 'e.g. 01 / Concept' }
+          - { label: Caption, name: caption, widget: text }
+          - { label: Image, name: image, widget: image }
+      - label: 3D model (.glb)
+        name: modelGlb
+        widget: file
+        required: false
+        hint: Optional interactive model for the case study viewer.
+      - label: Grid layout (Tailwind)
+        name: gridClass
+        widget: string
+        default: md:col-span-4
+        hint: 'Homepage/projects grid width, e.g. md:col-span-8 or md:col-span-4 md:pt-12'
+      - label: Image aspect (Tailwind)
+        name: aspect
+        widget: string
+        default: aspect-video
+        hint: 'e.g. aspect-video, aspect-square, aspect-[3/4], aspect-[16/9]'
+      - label: Compare before image
+        name: compareBefore
+        widget: image
+        required: false
+      - label: Compare after image
+        name: compareAfter
+        widget: image
+        required: false
+      - label: Compare before label
+        name: compareBeforeLabel
+        widget: string
+        required: false
+      - label: Compare after label
+        name: compareAfterLabel
+        widget: string
+        required: false
+
+  - name: photography
+    label: Photography
+    label_singular: Photo
+    folder: content/photography
+    create: true
+    slug: "{{slug}}"
+    extension: json
+    format: json
+    identifier_field: slug
+    summary: "{{title}}, {{year}}"
+    media_folder: assets/photography
+    public_folder: /assets/photography
+    fields:
+      - label: Slug
+        name: slug
+        widget: string
+        hint: URL-safe name, lowercase with hyphens (e.g. sunset-portrait). Used in the JSON filename only.
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers, and hyphens only']
+      - label: Title
+        name: title
+        widget: string
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Portrait, value: portrait }
+          - { label: Culture, value: culture }
+          - { label: Travel, value: travel }
+          - { label: Street, value: street }
+          - { label: Product, value: product }
+      - label: Year
+        name: year
+        widget: string
+      - label: Location
+        name: location
+        widget: string
+        required: false
+      - label: Caption
+        name: caption
+        widget: text
+        hint: Shown in the lightbox when the photo is opened full screen.
+      - label: Photo image
+        name: src
+        widget: image
+        hint: Main gallery image. Upload here — saved under assets/photography/.
+      - label: Grid layout (Tailwind)
+        name: gridClass
+        widget: string
+        default: md:col-span-4
+        hint: 'e.g. md:col-span-8, md:col-span-4 md:pt-12, md:col-span-8 md:-mt-24'
+      - label: Image aspect (Tailwind)
+        name: aspect
+        widget: string
+        default: aspect-video
+        hint: 'e.g. aspect-video, aspect-square, aspect-[3/4], aspect-[16/9]'
+
+  - name: settings
+    label: Site settings
+    files:
+      - label: Featured projects (homepage)
+        name: site
+        file: content/site.json
+        fields:
+          - label: Featured project slugs
+            name: featuredSlugs
+            widget: list
+            hint: Up to 4 slugs shown on the homepage, in this order. Slugs must match existing project JSON files.
+            field: { label: Slug, name: slug, widget: string }
+
+      - label: Project order (all projects page)
+        name: project-order
+        file: content/project-order.json
+        fields:
+          - label: Project slugs
+            name: slugs
+            widget: list
+            hint: Order projects appear on the Projects page and in prev/next navigation on case studies.
+            field: { label: Slug, name: slug, widget: string }
+
+      - label: Photo order (photography page)
+        name: photo-order
+        file: content/photo-order.json
+        fields:
+          - label: Photo slugs
+            name: slugs
+            widget: list
+            hint: Order photos appear on the Photography page and in the lightbox gallery.
+            field: { label: Slug, name: slug, widget: string }
